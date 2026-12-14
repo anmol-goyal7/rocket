@@ -1,14 +1,39 @@
 #include "raylib.h"
 
+#if defined(__EMSCRIPTEN__)
+#include <emscripten/emscripten.h>
+
+// Browser viewport in physical pixels (CSS size x devicePixelRatio), so the
+// canvas backing store is 1:1 with the screen while CSS keeps it at 100vw x 100vh.
+// Drawing stays in raw pixels, so a fullscreen browser looks exactly like native.
+static void ViewportPixels(int *width, int *height) {
+  const double dpr = emscripten_get_device_pixel_ratio();
+  *width = static_cast<int>(EM_ASM_DOUBLE({ return window.innerWidth; }) * dpr + 0.5);
+  *height = static_cast<int>(EM_ASM_DOUBLE({ return window.innerHeight; }) * dpr + 0.5);
+}
+
+// Called every frame: resize the canvas when the window or zoom/DPR changed
+static void FitCanvasToViewport() {
+  int width = 0;
+  int height = 0;
+  ViewportPixels(&width, &height);
+  if (width > 0 && height > 0 &&
+      (width != GetScreenWidth() || height != GetScreenHeight())) {
+    SetWindowSize(width, height);
+  }
+}
+#endif
+
 int main() {
 #if defined(__EMSCRIPTEN__)
-  InitWindow(1280, 720, "stage 02 - burning fuel");
+  int startWidth = 0;
+  int startHeight = 0;
+  ViewportPixels(&startWidth, &startHeight);
+  InitWindow(startWidth, startHeight, "stage 02 - burning fuel");
 #else
   SetConfigFlags(FLAG_FULLSCREEN_MODE);
   InitWindow(0, 0, "stage 02 - burning fuel");
 #endif
-  const int screenWidth = GetScreenWidth();
-  const int screenHeight = GetScreenHeight();
   SetTargetFPS(60);
   // these are Falcon 9's values
   double fuel = 395700;
@@ -42,6 +67,12 @@ int main() {
       height = 0;
       velocity = 0;
     }
+
+#if defined(__EMSCRIPTEN__)
+    FitCanvasToViewport();
+#endif
+    const int screenWidth = GetScreenWidth();
+    const int screenHeight = GetScreenHeight();
 
     BeginDrawing();
     const int groundTop = screenHeight - 60;

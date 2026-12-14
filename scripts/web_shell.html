@@ -4,18 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rocket</title>
-<!-- emcc --shell-file for scripts/build_web.sh: a white page with the canvas centred, no outside requests -->
+<!-- emcc --shell-file for scripts/build_web.sh: the canvas fills the whole viewport, no outside requests.
+     CSS keeps it at 100vw x 100vh; main.cpp sets its pixel size to that x devicePixelRatio. -->
 <style>
   :root { color-scheme: light; }
-  body {
+  html, body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000000;
   }
-  canvas { display: block; outline: none; }
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    outline: none;
+  }
 </style>
 </head>
 <body>
