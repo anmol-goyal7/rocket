@@ -4,15 +4,16 @@ Rocket simulation in C++ with raylib, built up in stages.
 
 ## Progress till now
 
-![fly](media/01_fly.gif)
+![burn](media/02_burn.gif)
 
-A Falcon 9 (549,054 kg, 7,607 kN at sea level) lifting off in a vacuum with constant mass, with a HUD showing time, altitude and speed.
+Stage 2: the Falcon 9 burns its 395.7 t of first-stage propellant, getting lighter as it climbs; the engines cut off when the tanks run dry (~144 s), then it coasts and falls back. Broadcast-style HUD: T+ clock, speed, altitude, fuel, engine status and flight phase.
 
 ## Stages
 
 | Stage | Folder | Goal | Video |
 |---|---|---|---|
 | 1 | `stages/01_fly` | A rectangle launches from the bottom of the window and speeds up under thrust and gravity | [mp4](media/01_fly.mp4) |
+| 2 | `stages/02_burn` | The engine burns fuel, so the rocket gets lighter and accelerates harder until the tanks run dry | [mp4](media/02_burn.mp4) |
 
 ## Build and run
 
