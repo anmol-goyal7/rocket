@@ -4,12 +4,15 @@
 #include <emscripten/emscripten.h>
 
 // Browser viewport in physical pixels (CSS size x devicePixelRatio), so the
-// canvas backing store is 1:1 with the screen while CSS keeps it at 100vw x 100vh.
-// Drawing stays in raw pixels, so a fullscreen browser looks exactly like native.
+// canvas backing store is 1:1 with the screen while CSS keeps it at 100vw x
+// 100vh. Drawing stays in raw pixels, so a fullscreen browser looks exactly
+// like native.
 static void ViewportPixels(int *width, int *height) {
   const double dpr = emscripten_get_device_pixel_ratio();
-  *width = static_cast<int>(EM_ASM_DOUBLE({ return window.innerWidth; }) * dpr + 0.5);
-  *height = static_cast<int>(EM_ASM_DOUBLE({ return window.innerHeight; }) * dpr + 0.5);
+  *width = static_cast<int>(EM_ASM_DOUBLE({ return window.innerWidth; }) * dpr +
+                            0.5);
+  *height = static_cast<int>(
+      EM_ASM_DOUBLE({ return window.innerHeight; }) * dpr + 0.5);
 }
 
 // Called every frame: resize the canvas when the window or zoom/DPR changed
@@ -42,10 +45,8 @@ int main() {
   const double exhaustVelocity = 2776;
   const double dryMass = 153354;
   const double maxThrust = burnRate * exhaustVelocity;
-
   const double rocketHeight = 70;
   const double rocketWidth = 3.7;
-
   const double pixelsPerMeter = 1.0;
   double height = 0;
   double velocity = 0;
