@@ -14,6 +14,7 @@ Stage 2: the Falcon 9 burns its 395.7 t of first-stage propellant, getting light
 |---|---|---|---|
 | 1 | `stages/01_fly` | A rectangle launches from the bottom of the window and speeds up under thrust and gravity | [mp4](media/01_fly.mp4) |
 | 2 | `stages/02_burn` | The engine burns fuel, so the rocket gets lighter and accelerates harder until the tanks run dry | [mp4](media/02_burn.mp4) |
+| 3 | `stages/03_drag` | Air drag, with air that thins out with altitude, slows the rocket on the way up and on the way down | |
 
 ## Build and run
 
@@ -22,6 +23,7 @@ cmake -S . -B build
 cmake --build build
 ./build/rocket_01_fly    # stage 1, 800x800 window
 ./build/rocket_02_burn   # stage 2, fullscreen (esc to quit)
+./build/rocket_03_drag   # stage 3, fullscreen (esc to quit)
 ```
 
 Each stage folder becomes its own program, `stages/<name>` -> `rocket_<name>`. A stage only gets built once its `main.cpp` is non-empty.
